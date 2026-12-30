@@ -14,6 +14,7 @@
 fn puzzle() -> (i32, i32) {
     let x = 5;
     let mut y = 1;
+
     {
         let x = x * 10;
         y = x;
@@ -24,9 +25,12 @@ fn puzzle() -> (i32, i32) {
     (x, y)
 }
 
-const ANSWER: (i32, i32) = (0, 0);
+const ANSWER: (i32, i32) = (6, 50);
 
 fn main() {
+    let r1 = puzzle();
+    dbg!(r1);
+
     // Scratch space: call your code from here and print things.
 }
 

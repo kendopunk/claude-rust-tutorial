@@ -14,15 +14,19 @@
 //! Check: `cargo ex 1 1`   Run `main`: `cargo ex run 1 1`
 
 fn shipping_cost(weight_kg: u32, express: bool) -> u32 {
-    let base = {
-        let per_kg = if express { 7 } else { 3 };
-        per_kg * weight_kg;
+    let base: u32 = {
+        let per_kg: u32 = if express { 7 } else { 3 };
+        per_kg * weight_kg
     };
-    base + 5;
+    base + 5
 }
 
 fn main() {
     // Scratch space: call your code from here and print things.
+    let first = shipping_cost(100, false);
+    let second = shipping_cost(200, true);
+    dbg!(first);
+    dbg!(second);
 }
 
 #[cfg(test)]
