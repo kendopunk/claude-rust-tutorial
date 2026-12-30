@@ -15,11 +15,23 @@
 //! Check: `cargo ex 1 4`   Run `main`: `cargo ex run 1 4`
 
 fn first_power_above(base: u64, limit: u64) -> u64 {
-    todo!()
+    let mut exp = 0;
+
+    let result = loop {
+        while base.pow(exp) <= limit {
+            exp += 1;
+            continue;
+        }
+        break base.pow(exp);
+    };
+
+    result
 }
 
 fn main() {
     // Scratch space: call your code from here and print things.
+    let r1 = first_power_above(3, 14);
+    dbg!(r1);
 }
 
 #[cfg(test)]

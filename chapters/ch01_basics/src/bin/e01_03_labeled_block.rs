@@ -20,11 +20,28 @@
 //! Check: `cargo ex 1 3`   Run `main`: `cargo ex run 1 3`
 
 fn check_password(pw: &str) -> String {
-    todo!()
+    let result = 'block: {
+        if pw.len() < 8 {
+            break 'block String::from("too short");
+        } else if !pw.chars().any(|c| c.is_ascii_digit()) {
+            break 'block String::from("needs a digit");
+        } else if !pw.chars().any(|c| c.is_uppercase()) {
+            break 'block String::from("needs an uppercase letter");
+        } else {
+            String::from("ok")
+        }
+    };
+
+    format!("password: {}", result)
 }
 
 fn main() {
-    // Scratch space: call your code from here and print things.
+    let r1 = check_password("foobarbaz");
+    dbg!(r1);
+    let r2 = check_password("Fred1234");
+    dbg!(r2);
+    let r3 = check_password("HowdyDoody");
+    dbg!(r3);
 }
 
 #[cfg(test)]
