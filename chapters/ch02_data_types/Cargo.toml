@@ -1,0 +1,8 @@
+[package]
+name = "ch02_data_types"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
